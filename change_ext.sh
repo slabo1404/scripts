@@ -1,9 +1,14 @@
 #!/bin/bash
 
+# Script changes file extension
+
 file=$1
 ext=$2
 
-if [[ $ext = "." ]] || [[ -z $ext  ]]; then
+if [[ $# -ne 2 ]]; then
+        echo "failed: number of arguments in script should be equal 2"
+	exit 1
+elif [[ $ext = "." ]] || [[ -z $ext ]]; then
 	echo "failed: extension can't be like a dot or empty string"
 	exit 1
 elif [[ -f $file ]]; then
@@ -23,7 +28,7 @@ elif [[ -f $file ]]; then
 	fi
 
 	new_file=$file_name$dot$ext
-	mv $real_path $dir_name/$new_file
+	mv -i $real_path $dir_name/$new_file
 	echo "success: new file name is $new_file"
 	exit 0
 else 
