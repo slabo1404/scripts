@@ -12,7 +12,7 @@ elif [[ $ext = "." ]] || [[ -z $ext ]]; then
 	echo "failed: extension can't be like a dot or empty string"
 	exit 1
 elif [[ -f $file ]]; then
-	file_name=${file%.*}
+	file_name="${file%.*}"
 	real_path=$(realpath $file)
 	dir_name=$(dirname $real_path)
 	dot=""
